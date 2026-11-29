@@ -19,7 +19,9 @@ export default function main({
   customer_impact,
   known_runbook,
 }: Alert) {
-  if (customer_impact) {
+  const must_page = customer_impact || severity === "sev1";
+
+  if (must_page) {
     return pageHuman;
   }
 
