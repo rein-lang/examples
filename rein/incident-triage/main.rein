@@ -25,15 +25,9 @@ export default function main({
     return pageHuman;
   }
 
-  switch (severity) {
-    case "sev1":
-      return pageHuman;
-    case "sev2":
-    case "sev3":
-      if (known_runbook) {
-        return followRunbook;
-      }
-
-      return openTicket;
+  if (known_runbook) {
+    return followRunbook;
   }
+
+  return openTicket;
 }
