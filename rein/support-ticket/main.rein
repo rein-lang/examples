@@ -12,6 +12,7 @@ interface Ticket {
 /**
  * Decide how the support agent handles a customer ticket.
  */
+@timeout("10m")
 export default function main({ category, vip }: Ticket) {
   if (vip) {
     return escalate;

@@ -4,6 +4,7 @@ import { securityReview } from "./review";
 /**
  * Decide the next step for a pull request task.
  */
+@timeout("10m")
 export default function main(
   /** Which task does the agent do? */
   task: "merge" | "security review",
