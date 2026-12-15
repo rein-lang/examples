@@ -15,6 +15,7 @@ interface Input {
 /**
  * Decide the next step for a pull request: review it, fix it, or merge it.
  */
+@timeout("10m")
 export default function main({ pr, draft, task }: Input) {
   if (draft) {
     return `Stop. The pull request ${pr} is a draft. Wait until the author

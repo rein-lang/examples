@@ -14,6 +14,7 @@ interface Alert {
 /**
  * Decide how the on-call agent handles a new production alert.
  */
+@timeout("10m")
 export default function main({
   severity,
   customer_impact,
